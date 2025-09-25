@@ -43,5 +43,5 @@ EXPOSE 8000
 ENV PYTHONPATH=/app
 ENV LOG_LEVEL=INFO
 
-# Comando por defecto
-CMD ["python", "app/main.py"]
+    # Comando por defecto
+    CMD ["python", "app/main.py", "migrate"]
