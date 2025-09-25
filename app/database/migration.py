@@ -149,6 +149,8 @@ class SQLFileMigrator:
         }
         
         try:
+            logger.info(f"🔍 PASO 1: Iniciando validación del archivo {file_path.name}")
+            
             # Validar archivo
             validation = self.validate_sql_file(file_path)
             if not validation['valid']:
@@ -159,19 +161,30 @@ class SQLFileMigrator:
             logger.validation_result(True, f"Archivo válido: {validation['statement_count']} sentencias")
             logger.file_processing(str(file_path), validation['file_size_mb'])
             
+            logger.info(f"📖 PASO 2: Leyendo contenido del archivo ({validation['file_size_mb']:.2f} MB)")
+            
             # Leer contenido del archivo
             content = file_path.read_text(encoding=validation['encoding'])
+            
+            logger.info(f"📄 Archivo leído exitosamente: {len(content)} caracteres")
+            logger.info(f"🔗 PASO 3: Estableciendo conexión a la base de datos...")
             
             # Conectar a la base de datos
             if not self.db_connection.connect():
                 result['error'] = "No se pudo establecer conexión a la base de datos"
+                logger.error("❌ Fallo al conectar a la base de datos")
                 return result
+            
+            logger.info("✅ Conexión establecida exitosamente")
+            logger.info(f"🚀 PASO 4: Iniciando ejecución del script SQL...")
             
             # Ejecutar el script SQL
             logger.migration_start(str(file_path), f"{Config.RDS_ENDPOINT}/{Config.RDS_DATABASE}")
             
             with self.db_connection.transaction():
+                logger.info("📝 Iniciando transacción...")
                 statements_executed = self.db_connection.execute_script(content)
+                logger.info(f"✅ Script ejecutado: {statements_executed} sentencias")
                 result['statements_executed'] = statements_executed
             
             result['success'] = True
@@ -186,9 +199,11 @@ class SQLFileMigrator:
         except Exception as e:
             result['error'] = str(e)
             result['duration'] = time.time() - start_time
+            logger.error(f"💥 ERROR EN MIGRACIÓN: {str(e)}")
             logger.migration_failed(str(file_path), str(e))
             
         finally:
+            logger.info("🔌 Cerrando conexión a la base de datos...")
             self.db_connection.disconnect()
         
         return result

@@ -54,11 +54,11 @@ class Config:
         """Valida la configuración y retorna lista de errores"""
         errors = []
         
-        # Validar configuración AWS
-        if not cls.AWS_ACCESS_KEY_ID:
-            errors.append("AWS_ACCESS_KEY_ID es requerido")
-        if not cls.AWS_SECRET_ACCESS_KEY:
-            errors.append("AWS_SECRET_ACCESS_KEY es requerido")
+        # Validar configuración AWS (opcional para funciones básicas)
+        # if not cls.AWS_ACCESS_KEY_ID:
+        #     errors.append("AWS_ACCESS_KEY_ID es requerido")
+        # if not cls.AWS_SECRET_ACCESS_KEY:
+        #     errors.append("AWS_SECRET_ACCESS_KEY es requerido")
             
         # Validar configuración RDS
         if not cls.RDS_ENDPOINT:
