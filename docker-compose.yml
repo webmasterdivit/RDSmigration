@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  rds-migration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rds-migration-app
+    env_file:
+      - .env
+    volumes:
+      # Montar directorio de archivos SQL
+      - ./sql_files:/app/sql_files:ro
+      # Montar directorio de logs para persistencia
+      - ./logs:/app/logs
+      # Montar código fuente para desarrollo (opcional)
+      - ./app:/app/app:ro
+    networks:
+      - rds-migration-network
+    restart: unless-stopped
+    # Configuración de recursos
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  rds-migration-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local

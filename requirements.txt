@@ -1,0 +1,28 @@
+# Database connectors
+pymysql==1.1.0
+psycopg2-binary==2.9.7
+pyodbc==4.0.39
+
+# AWS SDK
+boto3==1.28.62
+botocore==1.31.62
+
+# Configuration and environment
+python-decouple==3.8
+python-dotenv==1.0.0
+
+# Logging and utilities
+colorlog==6.7.0
+tqdm==4.66.1
+
+# Data processing
+pandas==2.1.1
+sqlparse==0.4.4
+
+# CLI interface
+click==8.1.7
+rich==13.5.2
+
+# Testing (development)
+pytest==7.4.2
+pytest-cov==4.1.0
